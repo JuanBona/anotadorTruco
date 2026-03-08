@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: "Inter", sans-serif;
+    /* Apple-inspired color palette */
+    --color-bg-primary: #FFFFFF;
+    --color-bg-secondary: #F5F5F7;
+    --color-bg-tertiary: #FAFAFA;
+    --color-text-primary: #1D1D1F;
+    --color-text-secondary: #86868B;
+    --color-text-tertiary: #6E6E73;
+    --color-accent: #0071E3;
+    --color-accent-hover: #0077ED;
+    --color-success: #34C759;
+    --color-danger: #FF3B30;
+    --color-border: rgba(0, 0, 0, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography scale based on 8px grid */
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Glass card component */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20 rounded-2xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 1px 3px rgba(0, 0, 0, 0.02),
+      0 8px 40px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Elevated glass card */
+  .glass-card-elevated {
+    @apply bg-white/90 backdrop-blur-2xl border border-white/30 rounded-3xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.15),
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      0 24px 80px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Primary button - Apple style */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-[#0071E3] text-white font-medium
+           rounded-full transition-all duration-300 ease-in-out
+           hover:bg-[#0077ED] hover:scale-[1.02]
+           active:scale-[0.98];
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-gray-100/80 text-gray-800 font-medium
+           rounded-full transition-all duration-300 ease-in-out
+           hover:bg-gray-200/80 hover:scale-[1.02]
+           active:scale-[0.98];
+  }
+
+  /* Icon button */
+  .btn-icon {
+    @apply inline-flex items-center justify-center
+           w-10 h-10 rounded-full
+           transition-all duration-300 ease-in-out
+           hover:scale-110 active:scale-95;
+  }
+}
